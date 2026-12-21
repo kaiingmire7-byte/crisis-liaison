@@ -816,12 +816,11 @@
 
     // View Navigation
     function switchView(name) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(`view-${name}`).classList.add('active');
-      document.getElementById(`nav-${name}`).classList.add('active');
-      if (name === 'roster') renderRoster();
-    }
+      function applySprite(el, card) {
+  el.style.backgroundImage = `url('./assets/cards/${card.id}.jpg')`;
+  el.style.backgroundSize = 'cover';
+  el.style.backgroundPosition = 'center top';
+}
 
     // Game State
     const LANES_META = [
