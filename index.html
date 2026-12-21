@@ -801,12 +801,328 @@
 
       // BONUS SUPPORT / RESERVES (To reach exact 65/65 roster)
       { id: 63, name: "Night Shift", role: "support", sheet: 3, slot: 2, cols: 7, cost: 1, power: 2, ability: "Reserve: Lowers Panic by -5% when played." },
-      { id: 64, name: "Desk Intern", role: "support", sheet: 3, slot: 0, cols: 7, cost: 1, power: 1, ability: "Coffee Run: +1 Energy on next turn." },
+      {function id: 64, name: "Desk Intern", role: "support", sheet: 3, slot: 0, cols: 7, cost: 1, power: 1, ability: "Coffee Run: +1 Energy on next turn." },
       { id: 65, name: "PR Spin", role: "support", sheet: 5, slot: 1, cols: 7, cost: 2, power: 3, ability: "Damage Control: +8 Ego on deploy." }
     ];
 
     // Sprite positioning helper pointing straight to root ./sheet-X.jpg
+         // Sprite positioning helper pointing straight to root ./sheet-X.jpg
     function applySprite(el, card) {
-      el.style.backgroundImage = `url('./sheet-${card.sheet}.jpg')`; el.style.backgroundSize = `${card.cols * 100}% 135%`;
+      el.style.backgroundImage = `url('./sheet-${card.sheet}.jpg')`;
+      el.style.backgroundSize = `${card.cols * 100}% 135%`;
       const xPct = card.cols > 1 ? (card.slot / (card.cols - 1)) * 100 : 50;
-      el.style.backgroundPosition = `${xPct}\% 55\%`; }  // View Navigation function switchView(name) { document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); document.getElementById(`view-${name
+      el.style.backgroundPosition = `${xPct}% 55%`;
+    }
+
+    // View Navigation
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`view-${name}`).classList.add('active');
+      document.getElementById(`nav-${name}`).classList.add('active');
+      if (name === 'roster') renderRoster();
+    }
+
+    // Game State
+    const LANES_META = [
+      { id: 0, name: "Downtown Breach" },
+      { id: 1, name: "The Bayou" },
+      { id: 2, name: "Orbital Skyway" }
+    ];
+
+    let state = {
+      turn: 1,
+      maxTurns: 6,
+      wave: 1,
+      energy: 3,
+      maxEnergy: 3,
+      panic: 45,
+      ego: 70,
+      selectedHandIdx: null,
+      hand: [],
+      lanes: [
+        { heroes: [], villains: [] },
+        { heroes: [], villains: [] },
+        { heroes: [], villains: [] }
+      ],
+      rosterFilter: 'all'
+    };
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function updateMeters() {
+      document.getElementById('energyBadge').textContent = `⚡ ${state.energy}/${state.maxEnergy}`;
+      document.getElementById('waveText').textContent = `${state.wave}/3`;
+      document.getElementById('waveBar').style.width = `${(state.wave / 3) * 100}%`;
+      document.getElementById('panicText').textContent = `${state.panic}%`;
+      document.getElementById('panicBar').style.width = `${Math.max(0, Math.min(100, state.panic))}%`;
+      document.getElementById('egoText').textContent = `${state.ego}`;
+      document.getElementById('egoBar').style.width = `${Math.max(0, Math.min(100, state.ego))}%`;
+      document.getElementById('turnText').textContent = `TURN ${state.turn} / ${state.maxTurns}`;
+    }
+
+    function startMatch(mode) {
+      const heroPool = shuffle(ROSTER.filter(c => c.role !== 'villain'));
+      const villainPool = shuffle(ROSTER.filter(c => c.role === 'villain'));
+
+      state.turn = 1;
+      state.wave = 1;
+      state.panic = 45;
+      state.ego = 70;
+      state.maxEnergy = 3;
+      state.energy = 3;
+      state.selectedHandIdx = null;
+      state.hand = heroPool.slice(0, 5);
+      state.lanes = [
+        { heroes: [], villains: [villainPool[0]] },
+        { heroes: [], villains: [villainPool[1]] },
+        { heroes: [], villains: [villainPool[2]] }
+      ];
+
+      let msg = "Select a card below, then tap a lane to dispatch.";
+      if (mode === 'heroic') {
+        state.panic = Math.max(0, state.panic - 10);
+        msg = "Boy Scout deployed! Panic -10%. Pick a card and tap a lane.";
+      } else if (mode === 'stealth') {
+        state.energy += 1;
+        state.ego = Math.min(100, state.ego + 10);
+        msg = "Brooding Billionaire protocol: +1 Energy Turn 1, Ego +10!";
+      } else if (mode === 'override') {
+        state.panic = Math.max(0, state.panic - 15);
+        state.ego = Math.max(0, state.ego - 10);
+        msg = "Liaison Override active: Panic -15%, Ego -10.";
+      }
+
+      document.getElementById('battleLog').textContent = msg;
+      switchView('play');
+      renderBoard();
+    }
+
+    function getLaneScore(laneArr) {
+      return laneArr.reduce((sum, c) => sum + c.power, 0);
+    }
+
+    function renderBoard() {
+      updateMeters();
+      const lanesContainer = document.getElementById('lanesContainer');
+      lanesContainer.innerHTML = '';
+
+      state.lanes.forEach((lane, idx) => {
+        const hScore = getLaneScore(lane.heroes);
+        const vScore = getLaneScore(lane.villains);
+
+        const laneEl = document.createElement('div');
+        laneEl.className = 'lane';
+
+        laneEl.innerHTML = `
+          <div class="lane-header">
+            <span class="lane-name">${LANES_META[idx].name}</span>
+            <div class="lane-scores">
+              <span class="score-hero">${hScore}</span>
+              <span style="color:#94a3b8;">-</span>
+              <span class="score-vill">${vScore}</span>
+            </div>
+          </div>
+          <div class="lane-body">
+            <div class="slot-group" id="hero-slot-${idx}"></div>
+            <div class="lane-vs">VS</div>
+            <div class="slot-group" style="justify-content:flex-end;" id="vill-slot-${idx}"></div>
+          </div>
+          <div style="padding:0 8px 8px;">
+            <button class="lane-drop" onclick="playToLane(${idx})">
+              ${state.selectedHandIdx !== null ? 'Tap to Dispatch Here' : 'Select a Card First'}
+            </button>
+          </div>
+        `;
+        lanesContainer.appendChild(laneEl);
+
+        const hSlot = laneEl.querySelector(`#hero-slot-${idx}`);
+        lane.heroes.forEach(c => hSlot.appendChild(createMiniCard(c)));
+
+        const vSlot = laneEl.querySelector(`#vill-slot-${idx}`);
+        lane.villains.forEach(c => vSlot.appendChild(createMiniCard(c)));
+      });
+
+      const handGrid = document.getElementById('handGrid');
+      handGrid.innerHTML = '';
+      state.hand.forEach((card, idx) => {
+        const el = document.createElement('div');
+        el.className = `hand-card ${state.selectedHandIdx === idx ? 'selected' : ''}`;
+        el.onclick = () => selectHandCard(idx);
+
+        const portrait = document.createElement('div');
+        portrait.className = 'sprite-box';
+        applySprite(portrait, card);
+
+        portrait.innerHTML = `
+          <div class="stat-pill stat-pwr">${card.power}</div>
+          <div class="stat-pill stat-cost">${card.cost}</div>
+        `;
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'hand-card-name';
+        nameEl.textContent = card.name;
+
+        el.appendChild(portrait);
+        el.appendChild(nameEl);
+        handGrid.appendChild(el);
+      });
+    }
+
+    function createMiniCard(card) {
+      const el = document.createElement('div');
+      el.className = 'mini-card';
+      el.onclick = () => openModal(card);
+
+      const portrait = document.createElement('div');
+      portrait.className = 'sprite-box';
+      applySprite(portrait, card);
+      portrait.innerHTML = `<div class="stat-pill stat-pwr">${card.power}</div>`;
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'mini-card-name';
+      nameEl.textContent = card.name;
+
+      el.appendChild(portrait);
+      el.appendChild(nameEl);
+      return el;
+    }
+
+    function selectHandCard(idx) {
+      state.selectedHandIdx = state.selectedHandIdx === idx ? null : idx;
+      if (state.selectedHandIdx !== null) {
+        const card = state.hand[idx];
+        document.getElementById('battleLog').textContent = `Selected ${card.name} (Cost ${card.cost}, Pwr ${card.power}). Tap a lane!`;
+      }
+      renderBoard();
+    }
+
+    function playToLane(laneIdx) {
+      if (state.selectedHandIdx === null) {
+        document.getElementById('battleLog').textContent = "Tap a card in your hand first.";
+        return;
+      }
+      const card = state.hand[state.selectedHandIdx];
+      if (card.cost > state.energy) {
+        document.getElementById('battleLog').textContent = `Not enough energy for ${card.name}! (Need ${card.cost}, have ${state.energy})`;
+        return;
+      }
+      if (state.lanes[laneIdx].heroes.length >= 4) {
+        document.getElementById('battleLog').textContent = `${LANES_META[laneIdx].name} is full!`;
+        return;
+      }
+
+      state.energy -= card.cost;
+      state.lanes[laneIdx].heroes.push(card);
+      state.hand.splice(state.selectedHandIdx, 1);
+      state.selectedHandIdx = null;
+      document.getElementById('battleLog').textContent = `Dispatched ${card.name} to ${LANES_META[laneIdx].name}!`;
+      renderBoard();
+    }
+
+    function endTurn() {
+      if (state.turn >= state.maxTurns) {
+        let heroWins = 0;
+        let villWins = 0;
+        state.lanes.forEach(l => {
+          const h = getLaneScore(l.heroes);
+          const v = getLaneScore(l.villains);
+          if (h > v) heroWins++;
+          else if (v > h) villWins++;
+        });
+        const result = heroWins > villWins
+          ? `VICTORY! You won ${heroWins} of 3 lanes!`
+          : heroWins < villWins
+            ? `DEFEAT! Villains took ${villWins} of 3 lanes.`
+            : `DRAW! Deadlock across the Sovereign Seven!`;
+        document.getElementById('battleLog').textContent = `${result} Tap Reset Match to play again.`;
+        return;
+      }
+
+      // Enemy deploys a villain into a random lane
+      const villains = shuffle(ROSTER.filter(c => c.role === 'villain'));
+      const targetLane = Math.floor(Math.random() * 3);
+      if (state.lanes[targetLane].villains.length < 4) {
+        state.lanes[targetLane].villains.push(villains[0]);
+      }
+
+      // Draw a new hero/support card if hand < 5
+      if (state.hand.length < 5) {
+        const heroes = shuffle(ROSTER.filter(c => c.role !== 'villain'));
+        state.hand.push(heroes[0]);
+      }
+
+      state.turn += 1;
+      state.wave = Math.min(3, Math.ceil(state.turn / 2));
+      state.maxEnergy = Math.min(6, state.turn + 2);
+      state.energy = state.maxEnergy;
+      state.selectedHandIdx = null;
+
+      document.getElementById('battleLog').textContent = `Turn ${state.turn}: Enemy deployed ${villains[0].name} to ${LANES_META[targetLane].name}!`;
+      renderBoard();
+    }
+
+    // Roster Functions
+    function setRosterFilter(filter, btn) {
+      state.rosterFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderRoster();
+    }
+
+    function renderRoster() {
+      const grid = document.getElementById('rosterGrid');
+      grid.innerHTML = '';
+
+      const list = state.rosterFilter === 'all'
+        ? ROSTER
+        : ROSTER.filter(c => c.role === state.rosterFilter);
+
+      list.forEach(card => {
+        const el = document.createElement('div');
+        el.className = `roster-card ${card.role}`;
+        el.onclick = () => openModal(card);
+
+        const portrait = document.createElement('div');
+        portrait.className = 'sprite-box';
+        applySprite(portrait, card);
+        portrait.innerHTML = `
+          <div class="stat-pill stat-pwr">${card.power}</div>
+          <div class="stat-pill stat-cost">${card.cost}</div>
+        `;
+
+        const info = document.createElement('div');
+        info.className = 'roster-info';
+        info.innerHTML = `
+          <div class="roster-name">${card.name}</div>
+          <div class="roster-meta">${card.role.toUpperCase()} • S${card.sheet}</div>
+        `;
+
+        el.appendChild(portrait);
+        el.appendChild(info);
+        grid.appendChild(el);
+      });
+    }
+
+    // Modal Functions
+    function openModal(card) {
+      applySprite(document.getElementById('modalPortrait'), card);
+      document.getElementById('modalName').textContent = card.name;
+      document.getElementById('modalRole').textContent = card.role;
+      document.getElementById('modalSheet').textContent = `Sheet ${card.sheet}`;
+      document.getElementById('modalStats').textContent = `Cost: ${card.cost}  •  Power: ${card.power}`;
+      document.getElementById('modalAbility').textContent = card.ability;
+      document.getElementById('cardModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('cardModal').classList.remove('open');
+    }
+
+    // Initial render
+    renderRoster();
+  </script>
+</body>
+</html>
