@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Crisis Liaison: The Sovereign Seven</title>
+    .lane-card, .lane-header {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  
   <style>
     :root {
       --bg-dark: #0e1726;
@@ -821,6 +827,13 @@
         ruleText: "Winner here after Turn 3 gets +1 Energy on Turn 4."
       }
     ];
+        function applyLocationArt(laneEl, laneIndex) {
+      const loc = LOCATIONS[laneIndex];
+      if (!loc || !laneEl) return;
+      laneEl.style.backgroundImage = `linear-gradient(rgba(10,11,13,0.52), rgba(10,11,13,0.88)), url('${loc.image}')`;
+      applyLocationArt(laneEl, i);
+        }
+
 
  // Card portrait helper using individual ./assets/cards/<id>.jpg files
     function applySprite(el, card) {
