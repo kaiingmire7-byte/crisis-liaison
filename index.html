@@ -1162,5 +1162,356 @@ applyLocationArt(laneEl, idx);
     // Initial render
     renderRoster();
   </script>
+  const ISSUE_1_DATA = {
+  id: "issue_1",
+  title: "Issue 1: The Unpaid Intern Problem",
+  cards: [
+    // --- HEROES ---
+    {
+      id: "late",
+      name: "Late",
+      role: "hero",
+      cost: 1,
+      power: 3,
+      keyword: "Entrance",
+      text: "Always reveals last; if you were losing this lane, gain +2 Power."
+    },
+    {
+      id: "backwards_mage",
+      name: "Backwards Mage",
+      role: "hero",
+      cost: 2,
+      power: 2,
+      keyword: "Entrance",
+      text: "Swap the Power of the highest and lowest cards in this lane."
+    },
+    {
+      id: "brooding_billionaire",
+      name: "Brooding Billionaire",
+      role: "hero",
+      cost: 3,
+      power: 4,
+      keyword: "Passive",
+      text: "Gets +2 Power if you have no other cards in this lane."
+    },
+    {
+      id: "trenchcoat_cynic",
+      name: "Trenchcoat Cynic",
+      role: "hero",
+      cost: 3,
+      power: 3,
+      keyword: "Entrance",
+      text: "Cancel the Entrance or Passive effect of the last enemy played here."
+    },
+    {
+      id: "sponsorship_deal",
+      name: "Sponsorship Deal",
+      role: "hero",
+      cost: 4,
+      power: 8,
+      keyword: "Passive",
+      text: "Gets -3 Power if any card in this lane costs 1 or 2 Energy."
+    },
+    {
+      id: "boy_scout",
+      name: "Boy Scout",
+      role: "hero",
+      cost: 5,
+      power: 9,
+      keyword: "Passive",
+      text: "Gets +2 Power if all other cards on your side here are Heroes."
+    },
+
+    // --- VILLAINS ---
+    {
+      id: "boomerang_guy",
+      name: "Boomerang Guy",
+      role: "villain",
+      cost: 1,
+      power: 2,
+      keyword: "Entrance",
+      text: "Return to your hand at the end of the next turn with +1 Power."
+    },
+    {
+      id: "mud_monster",
+      name: "Mud Monster",
+      role: "villain",
+      cost: 2,
+      power: 3,
+      keyword: "Passive",
+      text: "Enemy cards moved into this lane lose -2 Power."
+    },
+    {
+      id: "shark_guy",
+      name: "Shark-Guy",
+      role: "villain",
+      cost: 3,
+      power: 5,
+      keyword: "Entrance",
+      text: "If your opponent has a 1-cost card here, gain +2 Power."
+    },
+    {
+      id: "contractor",
+      name: "Contractor",
+      role: "villain",
+      cost: 2,
+      power: 4,
+      keyword: "Entrance",
+      text: "Costs -1 Energy if played in a lane you are losing."
+    },
+    {
+      id: "micromanager",
+      name: "Micromanager",
+      role: "villain",
+      cost: 3,
+      power: 3,
+      keyword: "Passive",
+      text: "Your opponent's highest-Power card here loses -2 Power."
+    },
+    {
+      id: "hr_violation",
+      name: "HR Violation",
+      role: "villain",
+      cost: 4,
+      power: 5,
+      keyword: "Entrance",
+      text: "Move the opponent's last played card here to a random lane."
+    },
+    {
+      id: "copycat_bot",
+      name: "Copycat Bot",
+      role: "villain",
+      cost: 2,
+      power: 1,
+      keyword: "Entrance",
+      text: "Copy the Power of the last card your opponent played here."
+    },
+    {
+      id: "edgy_clone",
+      name: "Edgy Clone",
+      role: "villain",
+      cost: 3,
+      power: 4,
+      keyword: "Entrance",
+      text: "If your opponent has a Hero here, copy its Power (not its ability)."
+    },
+    {
+      id: "mirror_dude",
+      name: "Mirror Dude",
+      role: "villain",
+      cost: 4,
+      power: 3,
+      keyword: "Passive",
+      text: "Matches the total Power of the highest-Power card in this lane."
+    },
+    {
+      id: "hoarder_lantern",
+      name: "Hoarder Lantern",
+      role: "villain",
+      cost: 3,
+      power: 4,
+      keyword: "Passive",
+      text: "Gets +1 Power for every unspent Energy you have left this turn."
+    },
+    {
+      id: "croc_man",
+      name: "Croc-Man",
+      role: "villain",
+      cost: 4,
+      power: 7,
+      keyword: "Entrance",
+      text: "Gain +2 Power if there is only one enemy card here."
+    },
+    {
+      id: "space_biker",
+      name: "Space Biker",
+      role: "villain",
+      cost: 5,
+      power: 8,
+      keyword: "Entrance",
+      text: "Destroy a random 1- or 2-cost card in this lane (yours or theirs)."
+    },
+    {
+      id: "petty_rival",
+      name: "Petty Rival",
+      role: "villain",
+      cost: 2,
+      power: 3,
+      keyword: "Passive",
+      text: "Gets +3 Power if your opponent played a card here on the same turn."
+    },
+    {
+      id: "deep_grudge",
+      name: "Deep Grudge",
+      role: "villain",
+      cost: 3,
+      power: 3,
+      keyword: "Passive",
+      text: "Gets +2 Power every time your opponent wins this lane at turn's end."
+    },
+    {
+      id: "over_compensating",
+      name: "Over-Compensating",
+      role: "villain",
+      cost: 4,
+      power: 6,
+      keyword: "Entrance",
+      text: "Gain +4 Power if your opponent has more cards here than you."
+    },
+    {
+      id: "plot_device",
+      name: "Plot Device",
+      role: "villain",
+      isBoss: true,
+      cost: 6,
+      power: 10,
+      keyword: "Entrance",
+      text: "Bounce 1 random enemy card here back to hand and gain +2 Power."
+    }
+  ],
+  matches: [
+    {
+      id: "m1",
+      number: 1,
+      title: "Petty Theft at the Gala",
+      opponentId: "boomerang_guy",
+      opponentName: "Boomerang Guy",
+      isBoss: false,
+      deckIds: ["boomerang_guy", "mud_monster", "shark_guy"],
+      laneTwist: {
+        name: "Open Bar",
+        effect: "Cards played here on Turn 1–3 get +1 Power."
+      },
+      bonusObjective: {
+        id: "win_lane_by_6",
+        label: "Win a lane by 6+ Power."
+      },
+      reward: {
+        type: "card",
+        cardId: "late",
+        label: "Unlock Late (Hero)"
+      },
+      banter: {
+        pre: "Relax, it's just a few shrimp cocktails and a diamond necklace. I'll throw 'em right back... eventually.",
+        win: "Wait—my boomerang didn't come back. This has literally never happened before.",
+        lose: "Boom! Still got it. Don't worry, I'll circle back to taunt you again in five minutes."
+      }
+    },
+    {
+      id: "m2",
+      number: 2,
+      title: "Hostile Workplace",
+      opponentId: "hr_violation",
+      opponentName: "HR Violation",
+      isBoss: false,
+      deckIds: ["hr_violation", "micromanager", "contractor"],
+      laneTwist: {
+        name: "Mandatory Seminar",
+        effect: "After Turn 4, the lowest-Power card here moves to a random lane."
+      },
+      bonusObjective: {
+        id: "no_high_cost",
+        label: "Win the match without playing a 5- or 6-cost card."
+      },
+      reward: {
+        type: "card",
+        cardId: "trenchcoat_cynic",
+        label: "Unlock Trenchcoat Cynic (Hero)"
+      },
+      banter: {
+        pre: "Before we fight, please sign this mandatory arbitration agreement and stop using the break room fridge.",
+        win: "Fine, you win the dispute. Expect a passive-aggressive Slack message about this on Monday.",
+        lose: "Per my last email, you're terminated from this lane. Pack up your desk."
+      }
+    },
+    {
+      id: "m3",
+      number: 3,
+      title: "Mirror, Mirror",
+      opponentId: "mirror_dude",
+      opponentName: "Mirror Dude",
+      isBoss: false,
+      deckIds: ["mirror_dude", "copycat_bot", "edgy_clone"],
+      laneTwist: {
+        name: "Hall of Mirrors",
+        effect: "When you play a card here, add a copy of it with -1 Power to another lane."
+      },
+      bonusObjective: {
+        id: "win_with_brooding_billionaire",
+        label: "Win a lane with Brooding Billionaire."
+      },
+      reward: {
+        type: "card",
+        cardId: "backwards_mage",
+        label: "Unlock Backwards Mage (Hero)"
+      },
+      banter: {
+        pre: "Nice cape. I'm thinking of wearing the exact same thing, just slightly better.",
+        win: "Okay, rude. You broke my reflection—and that's at least seven years of bad RNG.",
+        lose: "Stop hitting yourself. Seriously, you're making us both look bad."
+      }
+    },
+    {
+      id: "m4",
+      number: 4,
+      title: "Biker Bar Brawl",
+      opponentId: "space_biker",
+      opponentName: "Space Biker",
+      isBoss: false,
+      deckIds: ["space_biker", "croc_man", "hoarder_lantern"],
+      laneTwist: {
+        name: "Destroyed Parking Lot",
+        effect: "The last card played here gains +4 Power."
+      },
+      bonusObjective: {
+        id: "win_all_3_lanes",
+        label: "Win all 3 lanes."
+      },
+      reward: {
+        type: "card",
+        cardId: "sponsorship_deal",
+        label: "Unlock Sponsorship Deal (Hero)"
+      },
+      banter: {
+        pre: "Who parked a compact car in my asteroid? Somebody's getting punched into next Tuesday.",
+        win: "Alright, alright, you're tough. Let's call it a draw before my warranty expires.",
+        lose: "Tell the League I'm taking the parking lot as a souvenir. Later, nerd."
+      }
+    },
+    {
+      id: "m5",
+      number: 5,
+      title: "The 45-Minute Monologue",
+      opponentId: "plot_device",
+      opponentName: "Plot Device",
+      isBoss: true,
+      bossRule: {
+        name: "Monologue",
+        effect: "Once per match on Turn 5, Plot Device forces a random card you played this turn back to your hand and gains +3 Power in the middle lane."
+      },
+      deckIds: ["plot_device", "deep_grudge", "petty_rival", "over_compensating"],
+      laneTwist: {
+        name: "Broadcast Tower",
+        effect: "All cards in the middle lane have their Power doubled."
+      },
+      bonusObjective: {
+        id: "boy_scout_middle",
+        label: "Beat Plot Device while holding Boy Scout in the middle lane."
+      },
+      reward: {
+        type: "card_and_issue",
+        cardId: "plot_device",
+        unlocksIssue: "issue_2",
+        label: "Unlock Plot Device (Playable Villain) + Issue 2"
+      },
+      banter: {
+        pre: "Ah, you're right on time. Pull up a chair—I have a 42-slide presentation on why my evil plan is unstoppable.",
+        win: "Impossible! You interrupted me right before the twist in slide thirty-eight!",
+        lose: "And THAT is why we don't skip cutscenes. Security, validate my parking."
+      }
+    }
+  ]
+};
+
 </body>
 </html>
