@@ -804,23 +804,21 @@
       { id: 64, name: "Desk Intern", role: "support", sheet: 3, slot: 0, cols: 7, cost: 1, power: 1, ability: "Coffee Run: +1 Energy on next turn." },
       { id: 65, name: "PR Spin", role: "support", sheet: 5, slot: 1, cols: 7, cost: 2, power: 3, ability: "Damage Control: +8 Ego on deploy." }
     ];
-
-    // Sprite positioning helper pointing straight to root ./sheet-X.jpg
-         // Sprite positioning helper pointing straight to root ./sheet-X.jpg
+    // Card portrait helper using individual ./assets/cards/<id>.jpg files
     function applySprite(el, card) {
-      el.style.backgroundImage = `url('./assets/sheet-${card.sheet}.jpg')`;
-      el.style.backgroundSize = `${card.cols * 100}% 135%`;
-      const xPct = card.cols > 1 ? (card.slot / (card.cols - 1)) * 100 : 50;
-      el.style.backgroundPosition = `${xPct}% 55%`;
+      el.style.backgroundImage = `url('./assets/cards/${card.id}.jpg')`;
+      el.style.backgroundSize = 'cover';
+      el.style.backgroundPosition = 'center top';
     }
 
     // View Navigation
     function switchView(name) {
-      function applySprite(el, card) {
-  el.style.backgroundImage = `url('./assets/cards/${card.id}.jpg')`;
-  el.style.backgroundSize = 'cover';
-  el.style.backgroundPosition = 'center top';
-}
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${name}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`nav-${name}`).classList.add('active');
+      if (name === 'roster') renderRoster();
+    }
 
     // Game State
     const LANES_META = [
