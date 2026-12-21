@@ -808,7 +808,7 @@
     // Sprite positioning helper pointing straight to root ./sheet-X.jpg
          // Sprite positioning helper pointing straight to root ./sheet-X.jpg
     function applySprite(el, card) {
-      el.style.backgroundImage = `url('./sheet-${card.sheet}.jpg')`;
+      el.style.backgroundImage = `url('./assests/sheet-${card.sheet}.jpg')`;
       el.style.backgroundSize = `${card.cols * 100}% 135%`;
       const xPct = card.cols > 1 ? (card.slot / (card.cols - 1)) * 100 : 50;
       el.style.backgroundPosition = `${xPct}% 55%`;
