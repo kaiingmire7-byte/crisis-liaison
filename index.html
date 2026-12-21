@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Crisis Liaison: The Sovereign Seven</title>
+  <style>
+    :root {
+      --bg-dark: #0e1726;
+      --panel-bg: #18253b;
+      --panel-border: #0a0f18;
+      --gold: #facc15;
+      --gold-dark: #ca8a04;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --green: #16a34a;
+      --cream: #fefce8;
+      --ink: #0f172a;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #090f1a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--bg-dark);
+      border-left: 3px solid var(--panel-border);
+      border-right: 3px solid var(--panel-border);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 68px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: #0b1220;
+      border-bottom: 3px solid var(--gold);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .brand-main {
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #000;
+    }
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 800;
+      color: #e2e8f0;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .top-badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      padding: 12px;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    /* Comic Panel Box */
+    .comic-box {
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid #000;
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 #000;
+      padding: 14px;
+    }
+
+    .comic-title {
+      font-weight: 900;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-align: center;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .comic-desc {
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      color: #334155;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .btn {
+      width: 100%;
+      border: 3px solid #000;
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 #000;
+      padding: 11px 14px;
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #000;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+    }
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn-dark {
+      background: #1e293b;
+      color: #f8fafc;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: #fff;
+      color: #0f172a;
+      margin-bottom: 8px;
+      padding: 9px 10px;
+    }
+    .choice-letter {
+      background: var(--blue);
+      color: #fff;
+      border: 2px solid #000;
+      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .choice-text {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .choice-text span {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* Meters Bar */
+    .meters {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: #0b1220;
+      border: 2px solid #000;
+      border-radius: 8px;
+      padding: 7px;
+    }
+    .meter-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .meter-label {
+      font-size: 9px;
+      font-weight: 900;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+    .meter-track {
+      height: 8px;
+      background: #1e293b;
+      border: 1px solid #000;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* Lanes */
+    .lane {
+      background: #132033;
+      border: 3px solid #000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 3px 3px 0 #000;
+    }
+    .lane-header {
+      background: linear-gradient(90deg, #0f172a, #1e3a8a);
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #000;
+    }
+    .lane-name {
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .lane-scores {
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      gap: 6px;
+    }
+    .score-hero { color: #60a5fa; }
+    .score-vill { color: #f87171; }
+
+    .lane-body {
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      min-height: 92px;
+    }
+    .slot-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .lane-vs {
+      font-weight: 900;
+      font-size: 11px;
+      color: var(--gold);
+      text-shadow: 1px 1px 0 #000;
+      background: #0f172a;
+      border: 2px solid #000;
+      border-radius: 6px;
+      padding: 3px 5px;
+    }
+
+    .lane-drop {
+      width: 100%;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1.5px dashed var(--gold);
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 900;
+      padding: 4px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Sprite Portrait System */
+    .sprite-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border: 2px solid #000;
+      border-radius: 6px;
+      background-color: #fef3c7;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-card {
+      width: 48px;
+      background: #1e293b;
+      border: 2px solid #000;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .mini-card .sprite-box {
+      border: none;
+      border-radius: 0;
+      aspect-ratio: 1 / 1.1;
+    }
+    .mini-card-name {
+      font-size: 7px;
+      font-weight: 900;
+      text-align: center;
+      padding: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #fff;
+      background: #0f172a;
+    }
+    .stat-pill {
+      position: absolute;
+      top: 2px;
+      font-size: 8px;
+      font-weight: 900;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #000;
+      color: #000;
+      z-index: 2;
+    }
+    .stat-pwr { left: 2px; background: var(--gold); }
+    .stat-cost { right: 2px; background: #38bdf8; }
+
+    /* Hand */
+    .hand-wrap {
+      background: #0b1220;
+      border: 2px solid #000;
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .hand-title {
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .hand-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .hand-card {
+      background: #1e293b;
+      border: 2px solid #000;
+      border-radius: 7px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s;
+    }
+    .hand-card.selected {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .hand-card-name {
+      font-size: 8px;
+      font-weight: 900;
+      text-align: center;
+      padding: 3px 2px;
+      color: #f8fafc;
+      background: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Log Strip */
+    .log-box {
+      background: #0b1220;
+      border: 2px solid #334155;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #e2e8f0;
+      min-height: 28px;
+    }
+
+    /* Roster Filters & Grid */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+    }
+    .filter-btn {
+      flex: 1;
+      padding: 7px;
+      border: 2px solid #000;
+      border-radius: 7px;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-weight: 900;
+      font-size: 11px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .roster-card {
+      background: #1e293b;
+      border: 2.5px solid #000;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 2px 2px 0 #000;
+      cursor: pointer;
+      position: relative;
+    }
+    .roster-card.villain {
+      border-color: #991b1b;
+    }
+    .roster-card.support {
+      border-color: #0369a1;
+    }
+    .roster-info {
+      padding: 5px;
+      background: #0f172a;
+      text-align: center;
+    }
+    .roster-name {
+      font-size: 9px;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .roster-meta {
+      font-size: 8px;
+      color: var(--gold);
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: #0b1220;
+      border-top: 3px solid var(--gold);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 50;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 10px 4px;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.1);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid #000;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #000;
+      padding: 14px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #ef4444;
+      color: #fff;
+      border: 2px solid #000;
+      border-radius: 6px;
+      font-weight: 900;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+    }
+    .modal-top {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding-right: 24px;
+    }
+    .modal-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1.5px solid #000;
+      margin: 4px 4px 6px 0;
+      text-transform: uppercase;
+      background: var(--gold);
+    }
+    .modal-stat {
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .modal-ability {
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-main">Crisis Liaison</span>
+        <span class="brand-sub">The Sovereign Seven</span>
+      </div>
+      <div class="top-badges">
+        <div class="badge" id="energyBadge">⚡ 3/3</div>
+        <div class="badge" id="rosterBadge">65/65</div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: Crisis Alert / Main Menu -->
+    <section id="view-home" class="view active">
+      <div class="comic-box">
+        <div class="comic-title">Crisis Alert: Downtown Breach</div>
+        <div class="comic-desc">
+          Wave 1 of 3 is active across Downtown, Bayou, and Orbital Skyway. Pick your opening dispatch protocol:
+        </div>
+
+        <button class="btn choice-btn" onclick="startMatch('heroic')">
+          <div class="choice-letter">A</div>
+          <div class="choice-text">
+            Send the Boy Scout
+            <span>+5% Team Morale • Panic -10%</span>
+          </div>
+        </button>
+
+        <button class="btn choice-btn" onclick="startMatch('stealth')">
+          <div class="choice-letter">B</div>
+          <div class="choice-text">
+            Send the Brooding Billionaire
+            <span>+1 Bonus Energy Turn 1 • Ego +10</span>
+          </div>
+        </button>
+
+        <button class="btn choice-btn" onclick="startMatch('override')">
+          <div class="choice-letter">C</div>
+          <div class="choice-text">
+            Liaison Desk Override
+            <span>Panic -15% • Ego -10</span>
+          </div>
+        </button>
+
+        <button class="btn btn-gold" style="margin-top:6px;" onclick="startMatch('heroic')">Commence Clash</button>
+      </div>
+
+      <button class="btn btn-blue" onclick="switchView('roster')">View Full 65-Card Roster</button>
+    </section>
+
+    <!-- VIEW 2: 3-Lane Dispatch Board -->
+    <section id="view-play" class="view">
+      <div class="meters">
+        <div class="meter-item">
+          <div class="meter-label"><span>Wave</span><span id="waveText">1/3</span></div>
+          <div class="meter-track"><div class="meter-fill" id="waveBar" style="width:33%;background:#38bdf8;"></div></div>
+        </div>
+        <div class="meter-item">
+          <div class="meter-label"><span>Panic</span><span id="panicText">45%</span></div>
+          <div class="meter-track"><div class="meter-fill" id="panicBar" style="width:45%;background:#ef4444;"></div></div>
+        </div>
+        <div class="meter-item">
+          <div class="meter-label"><span>Ego</span><span id="egoText">70</span></div>
+          <div class="meter-track"><div class="meter-fill" id="egoBar" style="width:70%;background:#facc15;"></div></div>
+        </div>
+      </div>
+
+      <div id="lanesContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+      <div class="log-box" id="battleLog">Select a card below, then tap a lane to dispatch.</div>
+
+      <div class="hand-wrap">
+        <div class="hand-title">
+          <span>DISPATCH HAND</span>
+          <span id="turnText">TURN 1 / 6</span>
+        </div>
+        <div class="hand-grid" id="handGrid"></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn btn-gold" onclick="endTurn()">End Turn / Resolve</button>
+        <button class="btn btn-dark" onclick="startMatch('heroic')">Reset Match</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 65/65 Field Roster -->
+    <section id="view-roster" class="view">
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all" onclick="setRosterFilter('all', this)">All (65)</button>
+        <button class="filter-btn" data-filter="hero" onclick="setRosterFilter('hero', this)">Heroes</button>
+        <button class="filter-btn" data-filter="support" onclick="setRosterFilter('support', this)">Support</button>
+        <button class="filter-btn" data-filter="villain" onclick="setRosterFilter('villain', this)">Villains</button>
+      </div>
+      <div class="roster-grid" id="rosterGrid"></div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-home" onclick="switchView('home')">Alert</button>
+      <button class="nav-btn" id="nav-play" onclick="switchView('play')">Dispatch</button>
+      <button class="nav-btn" id="nav-roster" onclick="switchView('roster')">Roster (65)</button>
+    </nav>
+  </div>
+
+  <!-- Card Detail Modal -->
+  <div class="modal-backdrop" id="cardModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-top">
+        <div class="sprite-box" id="modalPortrait"></div>
+        <div>
+          <div class="modal-title" id="modalName"></div>
+          <div>
+            <span class="modal-tag" id="modalRole"></span>
+            <span class="modal-tag" style="background:#cbd5e1;" id="modalSheet"></span>
+          </div>
+          <div class="modal-stat" id="modalStats"></div>
+        </div>
+      </div>
+      <div class="modal-ability" id="modalAbility"></div>
+    </div>
+  </div>
+
+  <script>
+    // Full 65-Card Roster mapped directly to ./sheet-1.jpg and ./sheet-3.jpg through ./sheet-10.jpg
+    // Sheet 10 uses 6 columns; all other sheets use 7 columns.
+    const ROSTER = [
+      // SHEET 1 (Core 7 Heroes)
+      { id: 1, name: "Brooding Billionaire", role: "hero", sheet: 1, slot: 0, cols: 7, cost: 3, power: 4, ability: "Synergy: +2 Power if paired with The Favorite or Junior Ward." },
+      { id: 2, name: "Boy Scout", role: "hero", sheet: 1, slot: 1, cols: 7, cost: 4, power: 6, ability: "Ongoing: -5% Panic each turn while leading a lane." },
+      { id: 3, name: "Immortal Diplomat", role: "hero", sheet: 1, slot: 2, cols: 7, cost: 3, power: 5, ability: "On Dispatch: Neutralize enemy Ego debuffs in this lane." },
+      { id: 4, name: "Always Late", role: "hero", sheet: 1, slot: 3, cols: 7, cost: 2, power: 4, ability: "Rush: +2 Power if played on Turn 3 or later." },
+      { id: 5, name: "Green Glow", role: "hero", sheet: 1, slot: 4, cols: 7, cost: 3, power: 4, ability: "Construct: +1 Power to adjacent allies in this lane." },
+      { id: 6, name: "Sea Monarch", role: "hero", sheet: 1, slot: 5, cols: 7, cost: 3, power: 5, ability: "Bayou Bonus: +3 Power in Lane 2 (The Bayou)." },
+      { id: 7, name: "Tech Wing", role: "hero", sheet: 1, slot: 6, cols: 7, cost: 2, power: 3, ability: "Recon: Reveals next enemy wave power early." },
+
+      // SHEET 3 (Support & Space Cops)
+      { id: 8, name: "Daydreamer", role: "support", sheet: 3, slot: 0, cols: 7, cost: 1, power: 2, ability: "Liaison: Draw +1 energy next turn." },
+      { id: 9, name: "Loud Guy", role: "support", sheet: 3, slot: 1, cols: 7, cost: 2, power: 3, ability: "Taunt: Pulls 1 enemy Power away from another lane." },
+      { id: 10, name: "The Butler", role: "support", sheet: 3, slot: 2, cols: 7, cost: 1, power: 2, ability: "Support: +2 Power to Brooding Billionaire." },
+      { id: 11, name: "Junior Ward", role: "support", sheet: 3, slot: 3, cols: 7, cost: 1, power: 2, ability: "Sidekick: +1 Power when paired with any 3+ Cost Hero." },
+      { id: 12, name: "Trick-Shot", role: "support", sheet: 3, slot: 4, cols: 7, cost: 2, power: 4, ability: "Pinpoint: -1 Power to strongest enemy in this lane." },
+      { id: 13, name: "The Favorite", role: "support", sheet: 3, slot: 5, cols: 7, cost: 2, power: 3, ability: "Synergy: 'Family Argument' +3 Power with Brooding Billionaire." },
+      { id: 14, name: "Space Rookie", role: "support", sheet: 3, slot: 6, cols: 7, cost: 2, power: 3, ability: "Orbital: +2 Power in Lane 3 (Orbital Skyway)." },
+
+      // SHEET 4 (Fan Favorites & Deep Cuts)
+      { id: 15, name: "Moss Boss", role: "hero", sheet: 4, slot: 0, cols: 7, cost: 4, power: 6, ability: "Regen: +1 Power at the end of each turn in Bayou." },
+      { id: 16, name: "Gold Helmet", role: "hero", sheet: 4, slot: 1, cols: 7, cost: 3, power: 5, ability: "Order: Prevents Panic spikes this turn." },
+      { id: 17, name: "Overqualified", role: "hero", sheet: 4, slot: 2, cols: 7, cost: 2, power: 4, ability: "Resume: +1 Power for each Support card in play." },
+      { id: 18, name: "Curfew", role: "hero", sheet: 4, slot: 3, cols: 7, cost: 2, power: 3, ability: "Stealth: Cannot be targeted by Villain debuffs." },
+      { id: 19, name: "Bug Backpack", role: "hero", sheet: 4, slot: 4, cols: 7, cost: 2, power: 4, ability: "Scarab: +2 Power when behind in lane score." },
+      { id: 20, name: "Bird Call", role: "hero", sheet: 4, slot: 5, cols: 7, cost: 2, power: 3, ability: "Sonic: -2 Power to lowest enemy in lane." },
+      { id: 21, name: "Hourglass", role: "hero", sheet: 4, slot: 6, cols: 7, cost: 3, power: 5, ability: "Time Crunch: Double Power on final turn." },
+
+      // SHEET 5 (More Heroes)
+      { id: 22, name: "Trenchcoat Cynic", role: "hero", sheet: 5, slot: 0, cols: 7, cost: 3, power: 4, ability: "Hex: -2 Power to Magic or Witch villains." },
+      { id: 23, name: "Sponsorship Deal", role: "hero", sheet: 5, slot: 1, cols: 7, cost: 2, power: 4, ability: "PR: +5 Ego when dispatched." },
+      { id: 24, name: "Magic Word", role: "hero", sheet: 5, slot: 2, cols: 7, cost: 4, power: 6, ability: "Lightning: +2 Power in Downtown." },
+      { id: 25, name: "No-Face", role: "hero", sheet: 5, slot: 3, cols: 7, cost: 2, power: 3, ability: "Conspiracy: Reveals hidden synergy bonuses." },
+      { id: 26, name: "Stretchy Guy", role: "hero", sheet: 5, slot: 4, cols: 7, cost: 1, power: 2, ability: "Elastic: Adds +1 Power to an adjacent lane." },
+      { id: 27, name: "Stage Magician", role: "hero", sheet: 5, slot: 5, cols: 7, cost: 2, power: 3, ability: "Backwards: Swaps Power with target ally if higher." },
+      { id: 28, name: "Metal Skin", role: "hero", sheet: 5, slot: 6, cols: 7, cost: 3, power: 5, ability: "Armored: Immune to Power reduction." },
+
+      // SHEET 6 (Villains Batch 1)
+      { id: 29, name: "Punchline", role: "villain", sheet: 6, slot: 0, cols: 7, cost: 3, power: 5, ability: "Chaos: Raises Panic by +8% on deploy." },
+      { id: 30, name: "Quizmaster", role: "villain", sheet: 6, slot: 1, cols: 7, cost: 2, power: 3, ability: "Riddle: Drains 1 Energy if unanswered." },
+      { id: 31, name: "King-Kong-Sized Genius", role: "villain", sheet: 6, slot: 2, cols: 7, cost: 4, power: 6, ability: "Telepathy: Steals +1 Power from weakest hero." },
+      { id: 32, name: "Cold-Gun Guy", role: "villain", sheet: 6, slot: 3, cols: 7, cost: 2, power: 4, ability: "Freeze: -1 Power to heroes in lane." },
+      { id: 33, name: "Feline Thief", role: "villain", sheet: 6, slot: 4, cols: 7, cost: 2, power: 3, ability: "Swipe: Steals 5 Ego on deploy." },
+      { id: 34, name: "Bald Mogul", role: "villain", sheet: 6, slot: 5, cols: 7, cost: 4, power: 6, ability: "Corporate: +2 Power if Boy Scout is in this lane." },
+      { id: 35, name: "Fear Gas", role: "villain", sheet: 6, slot: 6, cols: 7, cost: 3, power: 4, ability: "Toxin: +10% Panic when played in Downtown." },
+
+      // SHEET 7 (Villains Batch 2)
+      { id: 36, name: "Space Warlord", role: "villain", sheet: 7, slot: 0, cols: 7, cost: 6, power: 10, ability: "Boss: Dominating Orbital Skyway adds +15% Panic." },
+      { id: 37, name: "Plot Device", role: "villain", sheet: 7, slot: 1, cols: 7, cost: 4, power: 6, ability: "Shrink: Reduces lane cap pressure." },
+      { id: 38, name: "HR Violation", role: "villain", sheet: 7, slot: 2, cols: 7, cost: 3, power: 4, ability: "Coin Flip: Either +2 or -2 Power randomly." },
+      { id: 39, name: "Opposite Day", role: "villain", sheet: 7, slot: 3, cols: 7, cost: 3, power: 5, ability: "Reverse: Gains Power from low Ego." },
+      { id: 40, name: "Deep Grudge", role: "villain", sheet: 7, slot: 4, cols: 7, cost: 5, power: 8, ability: "Adapt: +2 Power after surviving Wave 1." },
+      { id: 41, name: "Petty Rival", role: "villain", sheet: 7, slot: 5, cols: 7, cost: 3, power: 5, ability: "Construct: -1 Power to Green Glow." },
+      { id: 42, name: "Hard Drive", role: "villain", sheet: 7, slot: 6, cols: 7, cost: 4, power: 6, ability: "Upload: Boosts adjacent villains by +1 Power." },
+
+      // SHEET 8 (Villains Batch 3)
+      { id: 43, name: "Sidekick Complex", role: "villain", sheet: 8, slot: 0, cols: 7, cost: 3, power: 5, ability: "Grudge: +2 Power vs. Junior Ward." },
+      { id: 44, name: "Plant Lawyer", role: "villain", sheet: 8, slot: 1, cols: 7, cost: 3, power: 4, ability: "Overgrow: +2 Power in Bayou." },
+      { id: 45, name: "Copycat Bot", role: "villain", sheet: 8, slot: 2, cols: 7, cost: 3, power: 4, ability: "Mirror: Copies highest ally Power in lane." },
+      { id: 46, name: "Micromanager", role: "villain", sheet: 8, slot: 3, cols: 7, cost: 2, power: 3, ability: "Memo: Slows Hero Ego gain." },
+      { id: 47, name: "Edgy Clone", role: "villain", sheet: 8, slot: 4, cols: 7, cost: 3, power: 5, ability: "Brood: +1 Power for every villain in lane." },
+      { id: 48, name: "Big Lizard", role: "villain", sheet: 8, slot: 5, cols: 7, cost: 3, power: 5, ability: "Brawl: +2 Power in Downtown." },
+      { id: 49, name: "Shadow Ninja", role: "villain", sheet: 8, slot: 6, cols: 7, cost: 2, power: 4, ability: "Ambush: Gains +2 Power on first turn in lane." },
+
+      // SHEET 9 (Expansion Heroes & Wildcards)
+      { id: 50, name: "Green Skin", role: "hero", sheet: 9, slot: 0, cols: 7, cost: 2, power: 3, ability: "Synergy: +2 Power when paired with Alien Princess." },
+      { id: 51, name: "Alien Princess", role: "hero", sheet: 9, slot: 1, cols: 7, cost: 3, power: 5, ability: "Starbolt: +2 Power in Orbital Skyway." },
+      { id: 52, name: "Space Biker", role: "hero", sheet: 9, slot: 2, cols: 7, cost: 4, power: 6, ability: "Wildcard: High power, -5 Ego on dispatch." },
+      { id: 53, name: "Loud Space Cop", role: "support", sheet: 9, slot: 3, cols: 7, cost: 3, power: 4, ability: "Clash: +2 Power against Hoarder Lantern." },
+      { id: 54, name: "Pink Lantern", role: "hero", sheet: 9, slot: 4, cols: 7, cost: 3, power: 5, ability: "Tether: +1 Power to all other heroes in lane." },
+      { id: 55, name: "Undead Zombie", role: "villain", sheet: 9, slot: 5, cols: 7, cost: 3, power: 5, ability: "Mondays: Returns with 2 Power once per match." },
+      { id: 56, name: "Witch", role: "villain", sheet: 9, slot: 6, cols: 7, cost: 4, power: 6, ability: "Curse: -1 Power to all Heroes in this lane." },
+
+      // SHEET 10 (Expansion Villains - 6 characters)
+      { id: 57, name: "Hoarder Lantern", role: "villain", sheet: 10, slot: 0, cols: 6, cost: 4, power: 6, ability: "Mine!: Steals +1 Power from every card here." },
+      { id: 58, name: "Mud Monster", role: "villain", sheet: 10, slot: 1, cols: 6, cost: 3, power: 5, ability: "Disguise: Masks true Power until turn end." },
+      { id: 59, name: "Shark-Guy", role: "villain", sheet: 10, slot: 2, cols: 6, cost: 4, power: 7, ability: "Synergy: +2 Power with Croc-Man in Bayou." },
+      { id: 60, name: "Croc-Man", role: "villain", sheet: 10, slot: 3, cols: 6, cost: 3, power: 5, ability: "Bayou Stalker: +2 Power in Lane 2 (The Bayou)." },
+      { id: 61, name: "Boomerang Guy", role: "villain", sheet: 10, slot: 4, cols: 6, cost: 2, power: 3, ability: "Return: Deals +1 Power twice across waves." },
+      { id: 62, name: "Mirror Dude", role: "villain", sheet: 10, slot: 5, cols: 6, cost: 3, power: 4, ability: "Reflect: Copies opponent's lane bonus." },
+
+      // BONUS SUPPORT / RESERVES (To reach exact 65/65 roster)
+      { id: 63, name: "Night Shift", role: "support", sheet: 3, slot: 2, cols: 7, cost: 1, power: 2, ability: "Reserve: Lowers Panic by -5% when played." },
+      { id: 64, name: "Desk Intern", role: "support", sheet: 3, slot: 0, cols: 7, cost: 1, power: 1, ability: "Coffee Run: +1 Energy on next turn." },
+      { id: 65, name: "PR Spin", role: "support", sheet: 5, slot: 1, cols: 7, cost: 2, power: 3, ability: "Damage Control: +8 Ego on deploy." }
+    ];
+
+    // Sprite positioning helper pointing straight to root ./sheet-X.jpg
+    function applySprite(el, card) {
+      el.style.backgroundImage = `url('./sheet-${card.sheet}.jpg')`; el.style.backgroundSize = `${card.cols * 100}% 135%`;
+      const xPct = card.cols > 1 ? (card.slot / (card.cols - 1)) * 100 : 50;
+      el.style.backgroundPosition = `${xPct}\% 55\%`; }  // View Navigation function switchView(name) { document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); document.getElementById(`view-${name
