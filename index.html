@@ -716,71 +716,72 @@
   </div>
 
   <script>
-    // Full 65-Card Roster mapped directly to ./sheet-1.jpg and ./sheet-3.jpg through ./sheet-10.jpg
+    
+       // Full 62-Card Roster matching Concept Sheets 1 and 3–10 word-for-word, left-to-right.
     // Sheet 10 uses 6 columns; all other sheets use 7 columns.
     const ROSTER = [
       // SHEET 1 (Core 7 Heroes)
-      { id: 1, name: "Brooding Billionaire", role: "hero", sheet: 1, slot: 0, cols: 7, cost: 3, power: 4, ability: "Synergy: +2 Power if paired with The Favorite or Junior Ward." },
-      { id: 2, name: "Boy Scout", role: "hero", sheet: 1, slot: 1, cols: 7, cost: 4, power: 6, ability: "Ongoing: -5% Panic each turn while leading a lane." },
-      { id: 3, name: "Immortal Diplomat", role: "hero", sheet: 1, slot: 2, cols: 7, cost: 3, power: 5, ability: "On Dispatch: Neutralize enemy Ego debuffs in this lane." },
-      { id: 4, name: "Always Late", role: "hero", sheet: 1, slot: 3, cols: 7, cost: 2, power: 4, ability: "Rush: +2 Power if played on Turn 3 or later." },
-      { id: 5, name: "Green Glow", role: "hero", sheet: 1, slot: 4, cols: 7, cost: 3, power: 4, ability: "Construct: +1 Power to adjacent allies in this lane." },
-      { id: 6, name: "Sea Monarch", role: "hero", sheet: 1, slot: 5, cols: 7, cost: 3, power: 5, ability: "Bayou Bonus: +3 Power in Lane 2 (The Bayou)." },
-      { id: 7, name: "Tech Wing", role: "hero", sheet: 1, slot: 6, cols: 7, cost: 2, power: 3, ability: "Recon: Reveals next enemy wave power early." },
+      { id: 1, name: "Sky-Martian", role: "hero", sheet: 1, slot: 0, cols: 7, cost: 3, power: 5, ability: "Recon: Reveals next enemy wave power early." },
+      { id: 2, name: "Fish-King", role: "hero", sheet: 1, slot: 1, cols: 7, cost: 3, power: 5, ability: "Bayou Bonus: +3 Power in Lane 2 (The Bayou)." },
+      { id: 3, name: "Brooding Billionaire", role: "hero", sheet: 1, slot: 2, cols: 7, cost: 3, power: 4, ability: "Synergy: +2 Power if paired with The Favorite or Junior Ward." },
+      { id: 4, name: "Boy Scout", role: "hero", sheet: 1, slot: 3, cols: 7, cost: 4, power: 6, ability: "Ongoing: -5% Panic each turn while leading a lane." },
+      { id: 5, name: "Immortal Diplomat", role: "hero", sheet: 1, slot: 4, cols: 7, cost: 3, power: 5, ability: "On Dispatch: Neutralize enemy Ego debuffs in this lane." },
+      { id: 6, name: "Always Late", role: "hero", sheet: 1, slot: 5, cols: 7, cost: 2, power: 4, ability: "Rush: +2 Power if played on Turn 3 or later." },
+      { id: 7, name: "Emerald Bureau", role: "hero", sheet: 1, slot: 6, cols: 7, cost: 3, power: 4, ability: "Construct: +1 Power to adjacent allies in this lane." },
 
       // SHEET 3 (Support & Space Cops)
-      { id: 8, name: "Daydreamer", role: "support", sheet: 3, slot: 0, cols: 7, cost: 1, power: 2, ability: "Liaison: Draw +1 energy next turn." },
-      { id: 9, name: "Loud Guy", role: "support", sheet: 3, slot: 1, cols: 7, cost: 2, power: 3, ability: "Taunt: Pulls 1 enemy Power away from another lane." },
-      { id: 10, name: "The Butler", role: "support", sheet: 3, slot: 2, cols: 7, cost: 1, power: 2, ability: "Support: +2 Power to Brooding Billionaire." },
-      { id: 11, name: "Junior Ward", role: "support", sheet: 3, slot: 3, cols: 7, cost: 1, power: 2, ability: "Sidekick: +1 Power when paired with any 3+ Cost Hero." },
-      { id: 12, name: "Trick-Shot", role: "support", sheet: 3, slot: 4, cols: 7, cost: 2, power: 4, ability: "Pinpoint: -1 Power to strongest enemy in this lane." },
-      { id: 13, name: "The Favorite", role: "support", sheet: 3, slot: 5, cols: 7, cost: 2, power: 3, ability: "Synergy: 'Family Argument' +3 Power with Brooding Billionaire." },
-      { id: 14, name: "Space Rookie", role: "support", sheet: 3, slot: 6, cols: 7, cost: 2, power: 3, ability: "Orbital: +2 Power in Lane 3 (Orbital Skyway)." },
+      { id: 8, name: "By-the-Book", role: "support", sheet: 3, slot: 0, cols: 7, cost: 2, power: 3, ability: "Protocol: +1 Power to all allies in this lane." },
+      { id: 9, name: "The Daydreamer", role: "support", sheet: 3, slot: 1, cols: 7, cost: 1, power: 2, ability: "Liaison: Draw +1 energy next turn." },
+      { id: 10, name: "Loud Guy", role: "support", sheet: 3, slot: 2, cols: 7, cost: 2, power: 3, ability: "Taunt: Pulls 1 enemy Power away from another lane." },
+      { id: 11, name: "The Butler", role: "support", sheet: 3, slot: 3, cols: 7, cost: 1, power: 2, ability: "Support: +2 Power to Brooding Billionaire." },
+      { id: 12, name: "Junior Ward", role: "support", sheet: 3, slot: 4, cols: 7, cost: 1, power: 2, ability: "Sidekick: +1 Power when paired with any 3+ Cost Hero." },
+      { id: 13, name: "Trick-Shot", role: "support", sheet: 3, slot: 5, cols: 7, cost: 2, power: 4, ability: "Pinpoint: -1 Power to strongest enemy in this lane." },
+      { id: 14, name: "Tech-Intern", role: "support", sheet: 3, slot: 6, cols: 7, cost: 1, power: 1, ability: "Coffee Run: +1 Energy on next turn." },
 
-      // SHEET 4 (Fan Favorites & Deep Cuts)
-      { id: 15, name: "Moss Boss", role: "hero", sheet: 4, slot: 0, cols: 7, cost: 4, power: 6, ability: "Regen: +1 Power at the end of each turn in Bayou." },
-      { id: 16, name: "Gold Helmet", role: "hero", sheet: 4, slot: 1, cols: 7, cost: 3, power: 5, ability: "Order: Prevents Panic spikes this turn." },
-      { id: 17, name: "Overqualified", role: "hero", sheet: 4, slot: 2, cols: 7, cost: 2, power: 4, ability: "Resume: +1 Power for each Support card in play." },
-      { id: 18, name: "Curfew", role: "hero", sheet: 4, slot: 3, cols: 7, cost: 2, power: 3, ability: "Stealth: Cannot be targeted by Villain debuffs." },
-      { id: 19, name: "Bug Backpack", role: "hero", sheet: 4, slot: 4, cols: 7, cost: 2, power: 4, ability: "Scarab: +2 Power when behind in lane score." },
-      { id: 20, name: "Bird Call", role: "hero", sheet: 4, slot: 5, cols: 7, cost: 2, power: 3, ability: "Sonic: -2 Power to lowest enemy in lane." },
-      { id: 21, name: "Hourglass", role: "hero", sheet: 4, slot: 6, cols: 7, cost: 3, power: 5, ability: "Time Crunch: Double Power on final turn." },
+      // SHEET 4 (Fan Favorites & Deep Cuts - Revised)
+      { id: 15, name: "The Favorite", role: "hero", sheet: 4, slot: 0, cols: 7, cost: 2, power: 3, ability: "Synergy: 'Family Argument' +3 Power with Brooding Billionaire." },
+      { id: 16, name: "Moss Boss", role: "hero", sheet: 4, slot: 1, cols: 7, cost: 4, power: 6, ability: "Regen: +1 Power at the end of each turn in Bayou." },
+      { id: 17, name: "Gold Helmet", role: "hero", sheet: 4, slot: 2, cols: 7, cost: 3, power: 5, ability: "Order: Prevents Panic spikes this turn." },
+      { id: 18, name: "Overqualified", role: "hero", sheet: 4, slot: 3, cols: 7, cost: 2, power: 4, ability: "Resume: +1 Power for each Support card in play." },
+      { id: 19, name: "Curfew", role: "hero", sheet: 4, slot: 4, cols: 7, cost: 2, power: 3, ability: "Stealth: Cannot be targeted by Villain debuffs." },
+      { id: 20, name: "Bug Backpack", role: "hero", sheet: 4, slot: 5, cols: 7, cost: 2, power: 4, ability: "Scarab: +2 Power when behind in lane score." },
+      { id: 21, name: "Walking Nuke", role: "hero", sheet: 4, slot: 6, cols: 7, cost: 4, power: 6, ability: "Radiation: +2 Power in Orbital Skyway." },
 
-      // SHEET 5 (More Heroes)
-      { id: 22, name: "Trenchcoat Cynic", role: "hero", sheet: 5, slot: 0, cols: 7, cost: 3, power: 4, ability: "Hex: -2 Power to Magic or Witch villains." },
-      { id: 23, name: "Sponsorship Deal", role: "hero", sheet: 5, slot: 1, cols: 7, cost: 2, power: 4, ability: "PR: +5 Ego when dispatched." },
-      { id: 24, name: "Magic Word", role: "hero", sheet: 5, slot: 2, cols: 7, cost: 4, power: 6, ability: "Lightning: +2 Power in Downtown." },
-      { id: 25, name: "No-Face", role: "hero", sheet: 5, slot: 3, cols: 7, cost: 2, power: 3, ability: "Conspiracy: Reveals hidden synergy bonuses." },
-      { id: 26, name: "Stretchy Guy", role: "hero", sheet: 5, slot: 4, cols: 7, cost: 1, power: 2, ability: "Elastic: Adds +1 Power to an adjacent lane." },
-      { id: 27, name: "Stage Magician", role: "hero", sheet: 5, slot: 5, cols: 7, cost: 2, power: 3, ability: "Backwards: Swaps Power with target ally if higher." },
-      { id: 28, name: "Metal Skin", role: "hero", sheet: 5, slot: 6, cols: 7, cost: 3, power: 5, ability: "Armored: Immune to Power reduction." },
+      // SHEET 5 (More Heroes - Revised)
+      { id: 22, name: "Backwards Mage", role: "hero", sheet: 5, slot: 0, cols: 7, cost: 2, power: 3, ability: "Backwards: Swaps Power with target ally if higher." },
+      { id: 23, name: "Trenchcoat Cynic", role: "hero", sheet: 5, slot: 1, cols: 7, cost: 3, power: 4, ability: "Hex: -2 Power to Magic or Witch villains." },
+      { id: 24, name: "Sponsorship Deal", role: "hero", sheet: 5, slot: 2, cols: 7, cost: 2, power: 4, ability: "PR: +5 Ego when dispatched." },
+      { id: 25, name: "Magic Word", role: "hero", sheet: 5, slot: 3, cols: 7, cost: 4, power: 6, ability: "Lightning: +2 Power in Downtown." },
+      { id: 26, name: "No-Face", role: "hero", sheet: 5, slot: 4, cols: 7, cost: 2, power: 3, ability: "Conspiracy: Reveals hidden synergy bonuses." },
+      { id: 27, name: "Stretchy Guy", role: "hero", sheet: 5, slot: 5, cols: 7, cost: 1, power: 2, ability: "Elastic: Adds +1 Power to an adjacent lane." },
+      { id: 28, name: "The Real Star", role: "hero", sheet: 5, slot: 6, cols: 7, cost: 3, power: 5, ability: "Spotlight: +2 Power when leading this lane." },
 
-      // SHEET 6 (Villains Batch 1)
-      { id: 29, name: "Punchline", role: "villain", sheet: 6, slot: 0, cols: 7, cost: 3, power: 5, ability: "Chaos: Raises Panic by +8% on deploy." },
-      { id: 30, name: "Quizmaster", role: "villain", sheet: 6, slot: 1, cols: 7, cost: 2, power: 3, ability: "Riddle: Drains 1 Energy if unanswered." },
-      { id: 31, name: "King-Kong-Sized Genius", role: "villain", sheet: 6, slot: 2, cols: 7, cost: 4, power: 6, ability: "Telepathy: Steals +1 Power from weakest hero." },
-      { id: 32, name: "Cold-Gun Guy", role: "villain", sheet: 6, slot: 3, cols: 7, cost: 2, power: 4, ability: "Freeze: -1 Power to heroes in lane." },
-      { id: 33, name: "Feline Thief", role: "villain", sheet: 6, slot: 4, cols: 7, cost: 2, power: 3, ability: "Swipe: Steals 5 Ego on deploy." },
-      { id: 34, name: "Bald Mogul", role: "villain", sheet: 6, slot: 5, cols: 7, cost: 4, power: 6, ability: "Corporate: +2 Power if Boy Scout is in this lane." },
-      { id: 35, name: "Fear Gas", role: "villain", sheet: 6, slot: 6, cols: 7, cost: 3, power: 4, ability: "Toxin: +10% Panic when played in Downtown." },
+      // SHEET 6 (Villains)
+      { id: 29, name: "Bald Mogul", role: "villain", sheet: 6, slot: 0, cols: 7, cost: 4, power: 6, ability: "Corporate: +2 Power if Boy Scout is in this lane." },
+      { id: 30, name: "The Punchline", role: "villain", sheet: 6, slot: 1, cols: 7, cost: 3, power: 5, ability: "Chaos: Raises Panic by +8% on deploy." },
+      { id: 31, name: "Quizmaster", role: "villain", sheet: 6, slot: 2, cols: 7, cost: 2, power: 3, ability: "Riddle: Drains 1 Energy if unanswered." },
+      { id: 32, name: "King-Kong-Sized Genius", role: "villain", sheet: 6, slot: 3, cols: 7, cost: 4, power: 6, ability: "Telepathy: Steals +1 Power from weakest hero." },
+      { id: 33, name: "Cold-Gun Guy", role: "villain", sheet: 6, slot: 4, cols: 7, cost: 2, power: 4, ability: "Freeze: -1 Power to heroes in lane." },
+      { id: 34, name: "Feline Thief", role: "villain", sheet: 6, slot: 5, cols: 7, cost: 2, power: 3, ability: "Swipe: Steals 5 Ego on deploy." },
+      { id: 35, name: "Contractor", role: "villain", sheet: 6, slot: 6, cols: 7, cost: 3, power: 5, ability: "Mercenary: +2 Power against Support cards." },
 
-      // SHEET 7 (Villains Batch 2)
+      // SHEET 7 (Villains)
       { id: 36, name: "Space Warlord", role: "villain", sheet: 7, slot: 0, cols: 7, cost: 6, power: 10, ability: "Boss: Dominating Orbital Skyway adds +15% Panic." },
       { id: 37, name: "Plot Device", role: "villain", sheet: 7, slot: 1, cols: 7, cost: 4, power: 6, ability: "Shrink: Reduces lane cap pressure." },
       { id: 38, name: "HR Violation", role: "villain", sheet: 7, slot: 2, cols: 7, cost: 3, power: 4, ability: "Coin Flip: Either +2 or -2 Power randomly." },
       { id: 39, name: "Opposite Day", role: "villain", sheet: 7, slot: 3, cols: 7, cost: 3, power: 5, ability: "Reverse: Gains Power from low Ego." },
       { id: 40, name: "Deep Grudge", role: "villain", sheet: 7, slot: 4, cols: 7, cost: 5, power: 8, ability: "Adapt: +2 Power after surviving Wave 1." },
-      { id: 41, name: "Petty Rival", role: "villain", sheet: 7, slot: 5, cols: 7, cost: 3, power: 5, ability: "Construct: -1 Power to Green Glow." },
+      { id: 41, name: "Petty Rival", role: "villain", sheet: 7, slot: 5, cols: 7, cost: 3, power: 5, ability: "Construct: -1 Power to Emerald Bureau." },
       { id: 42, name: "Hard Drive", role: "villain", sheet: 7, slot: 6, cols: 7, cost: 4, power: 6, ability: "Upload: Boosts adjacent villains by +1 Power." },
 
-      // SHEET 8 (Villains Batch 3)
-      { id: 43, name: "Sidekick Complex", role: "villain", sheet: 8, slot: 0, cols: 7, cost: 3, power: 5, ability: "Grudge: +2 Power vs. Junior Ward." },
-      { id: 44, name: "Plant Lawyer", role: "villain", sheet: 8, slot: 1, cols: 7, cost: 3, power: 4, ability: "Overgrow: +2 Power in Bayou." },
-      { id: 45, name: "Copycat Bot", role: "villain", sheet: 8, slot: 2, cols: 7, cost: 3, power: 4, ability: "Mirror: Copies highest ally Power in lane." },
-      { id: 46, name: "Micromanager", role: "villain", sheet: 8, slot: 3, cols: 7, cost: 2, power: 3, ability: "Memo: Slows Hero Ego gain." },
-      { id: 47, name: "Edgy Clone", role: "villain", sheet: 8, slot: 4, cols: 7, cost: 3, power: 5, ability: "Brood: +1 Power for every villain in lane." },
-      { id: 48, name: "Big Lizard", role: "villain", sheet: 8, slot: 5, cols: 7, cost: 3, power: 5, ability: "Brawl: +2 Power in Downtown." },
-      { id: 49, name: "Shadow Ninja", role: "villain", sheet: 8, slot: 6, cols: 7, cost: 2, power: 4, ability: "Ambush: Gains +2 Power on first turn in lane." },
+      // SHEET 8 (Villains)
+      { id: 43, name: "Over-Compensating", role: "villain", sheet: 8, slot: 0, cols: 7, cost: 4, power: 6, ability: "Heavy Armor: Immune to Power reduction." },
+      { id: 44, name: "Sidekick Complex", role: "villain", sheet: 8, slot: 1, cols: 7, cost: 3, power: 5, ability: "Grudge: +2 Power vs. Junior Ward." },
+      { id: 45, name: "Plant Lawyer", role: "villain", sheet: 8, slot: 2, cols: 7, cost: 3, power: 4, ability: "Overgrow: +2 Power in Bayou." },
+      { id: 46, name: "Copycat Bot", role: "villain", sheet: 8, slot: 3, cols: 7, cost: 3, power: 4, ability: "Mirror: Copies highest ally Power in lane." },
+      { id: 47, name: "Micromanager", role: "villain", sheet: 8, slot: 4, cols: 7, cost: 2, power: 3, ability: "Memo: Slows Hero Ego gain." },
+      { id: 48, name: "Edgy Clone", role: "villain", sheet: 8, slot: 5, cols: 7, cost: 3, power: 5, ability: "Brood: +1 Power for every villain in lane." },
+      { id: 49, name: "Bad Trip", role: "villain", sheet: 8, slot: 6, cols: 7, cost: 3, power: 4, ability: "Toxin: +10% Panic when played in Downtown." },
 
       // SHEET 9 (Expansion Heroes & Wildcards)
       { id: 50, name: "Green Skin", role: "hero", sheet: 9, slot: 0, cols: 7, cost: 2, power: 3, ability: "Synergy: +2 Power when paired with Alien Princess." },
@@ -797,14 +798,9 @@
       { id: 59, name: "Shark-Guy", role: "villain", sheet: 10, slot: 2, cols: 6, cost: 4, power: 7, ability: "Synergy: +2 Power with Croc-Man in Bayou." },
       { id: 60, name: "Croc-Man", role: "villain", sheet: 10, slot: 3, cols: 6, cost: 3, power: 5, ability: "Bayou Stalker: +2 Power in Lane 2 (The Bayou)." },
       { id: 61, name: "Boomerang Guy", role: "villain", sheet: 10, slot: 4, cols: 6, cost: 2, power: 3, ability: "Return: Deals +1 Power twice across waves." },
-      { id: 62, name: "Mirror Dude", role: "villain", sheet: 10, slot: 5, cols: 6, cost: 3, power: 4, ability: "Reflect: Copies opponent's lane bonus." },
-
-      // BONUS SUPPORT / RESERVES (To reach exact 65/65 roster)
-      { id: 63, name: "Night Shift", role: "support", sheet: 3, slot: 2, cols: 7, cost: 1, power: 2, ability: "Reserve: Lowers Panic by -5% when played." },
-      { id: 64, name: "Desk Intern", role: "support", sheet: 3, slot: 0, cols: 7, cost: 1, power: 1, ability: "Coffee Run: +1 Energy on next turn." },
-      { id: 65, name: "PR Spin", role: "support", sheet: 5, slot: 1, cols: 7, cost: 2, power: 3, ability: "Damage Control: +8 Ego on deploy." }
+      { id: 62, name: "Mirror Dude", role: "villain", sheet: 10, slot: 5, cols: 6, cost: 3, power: 4, ability: "Reflect: Copies opponent's lane bonus." }
     ];
-    // Card portrait helper using individual ./assets/cards/<id>.jpg files
+ // Card portrait helper using individual ./assets/cards/<id>.jpg files
     function applySprite(el, card) {
       el.style.backgroundImage = `url('./assets/cards/${card.id}.jpg')`;
       el.style.backgroundSize = 'cover';
