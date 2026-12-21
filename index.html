@@ -1512,6 +1512,80 @@ applyLocationArt(laneEl, idx);
     }
   ]
 };
+    <!-- Issue 1 Campaign Modal -->
+<div id="campaignModal" style="display:none; position:fixed; inset:0; background:rgba(10,11,13,0.92); z-index:9999; padding:16px; overflow-y:auto; font-family:system-ui, sans-serif; color:#F8FAFC;">
+  <div style="max-width:440px; margin:0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h2 id="campaignTitle" style="margin:0; font-size:18px; color:#D4AF37;">Issue 1</h2>
+      <button onclick="closeCampaign()" style="background:#1B1E24; color:#F8FAFC; border:1px solid #D4AF37; border-radius:8px; padding:6px 12px; font-weight:700;">Close</button>
+    </div>
+    <div id="campaignList" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </div>
+</div>
+
+<!-- Quick Launch Button (float bottom-right, or move wherever you want) -->
+<button onclick="openCampaign()" style="position:fixed; bottom:74px; right:14px; z-index:999; background:#D4AF37; color:#0A0B0D; border:none; border-radius:999px; padding:10px 16px; font-weight:800; box-shadow:0 4px 14px rgba(0,0,0,0.45);">
+  ISSUE 1
+</button>
+
+<script>
+function openCampaign() {
+  const modal = document.getElementById("campaignModal");
+  const list = document.getElementById("campaignList");
+  const title = document.getElementById("campaignTitle");
+  if (!modal || !list || typeof ISSUE_1_DATA === "undefined") return;
+
+  title.textContent = ISSUE_1_DATA.title;
+  list.innerHTML = "";
+
+  ISSUE_1_DATA.matches.forEach(m => {
+    const card = document.createElement("div");
+    card.style.cssText = `
+      background:#14161A;
+      border:1px solid ${m.isBoss ? "#DC2626" : "#2A2E37"};
+      border-radius:12px;
+      padding:12px;
+    `;
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span style="font-size:12px; font-weight:800; color:${m.isBoss ? "#DC2626" : "#D4AF37"}; text-transform:uppercase;">
+          Match ${m.number}${m.isBoss ? " • BOSS" : ""}
+        </span>
+        <span style="font-size:11px; color:#94A3B8;">${m.opponentName}</span>
+      </div>
+      <div style="font-size:15px; font-weight:800; margin-bottom:4px;">${m.title}</div>
+      <div style="font-size:12px; color:#CBD5E1; margin-bottom:6px;">
+        <strong>Lane Twist:</strong> ${m.laneTwist.name} — ${m.laneTwist.effect}
+      </div>
+      <div style="font-size:12px; color:#FACC15; margin-bottom:8px;">
+        ★ <strong>Bonus:</strong> ${m.bonusObjective.label}
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-size:11px; color:#94A3B8;">Reward: ${m.reward.label}</span>
+        <button onclick="selectCampaignMatch('${m.id}')" style="background:#D4AF37; color:#0A0B0D; border:none; border-radius:8px; padding:6px 12px; font-weight:800; font-size:12px; white-space:nowrap;">
+          PLAY
+        </button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  modal.style.display = "block";
+}
+
+function closeCampaign() {
+  const modal = document.getElementById("campaignModal");
+  if (modal) modal.style.display = "none";
+}
+
+function selectCampaignMatch(matchId) {
+  const match = ISSUE_1_DATA.matches.find(m => m.id === matchId);
+  if (!match) return;
+  closeCampaign();
+  alert(`${match.opponentName}:\n"${match.banter.pre}"\n\nLane Twist: ${match.laneTwist.name}`);
+}
+</script>
+
 </script>
 </body>
 </html>
