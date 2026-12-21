@@ -833,7 +833,7 @@
       const loc = LOCATIONS[laneIndex];
       if (!loc || !laneEl) return;
       laneEl.style.backgroundImage = `linear-gradient(rgba(10,11,13,0.52), rgba(10,11,13,0.88)), url('${loc.image}')`;
-      applyLocationArt(laneEl, i);
+    
         }
 
 
@@ -861,6 +861,7 @@
     ];
 
     let state = {
+      applyLocationArt(laneEl, lane.id)
       turn: 1,
       maxTurns: 6,
       wave: 1,
