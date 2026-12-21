@@ -800,6 +800,28 @@
       { id: 61, name: "Boomerang Guy", role: "villain", sheet: 10, slot: 4, cols: 6, cost: 2, power: 3, ability: "Return: Deals +1 Power twice across waves." },
       { id: 62, name: "Mirror Dude", role: "villain", sheet: 10, slot: 5, cols: 6, cost: 3, power: 4, ability: "Reflect: Copies opponent's lane bonus." }
     ];
+        // 3 Core Locations mapped to ./assets/locations/<file>.jpg
+    const LOCATIONS = [
+      {
+        id: 0,
+        name: "Downtown Metropolis",
+        image: "./assets/locations/downtown.jpg",
+        ruleText: "+2 Power to Heroes costing 3 or more."
+      },
+      {
+        id: 1,
+        name: "The Bayou",
+        image: "./assets/locations/bayou.jpg",
+        ruleText: "-1 Power to outsiders. Bayou cards gain +2 Power."
+      },
+      {
+        id: 2,
+        name: "Orbital Skyway",
+        image: "./assets/locations/orbital.jpg",
+        ruleText: "Winner here after Turn 3 gets +1 Energy on Turn 4."
+      }
+    ];
+
  // Card portrait helper using individual ./assets/cards/<id>.jpg files
     function applySprite(el, card) {
       el.style.backgroundImage = `url('./assets/cards/${card.id}.jpg')`;
